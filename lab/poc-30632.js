@@ -52,6 +52,11 @@ var intView = new Int32Array(view);
 var bigIntView = new BigInt64Array(view);
 b[0] = instance;
 var addrs = oobRead();
+for (var di = 0; di < 40; di++) {
+  var dv; try { dv = x[di]; } catch (e) { dv = null; }
+  var bits = 0n; try { bits = ftoi(dv); } catch (e) {}
+  print('dump idx=' + di + ' bits=' + bits.toString(16));
+}
 
 function ftoi32(f) {
   dblArr[0] = f;
