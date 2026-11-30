@@ -73,4 +73,4 @@ function chunk() {
   print('p21224 corrupt_len=' + len + ' oob=' + oob);
   print('p21224 RESULT ' + (len !== 2 ? 'LEN-CORRUPT' : 'no-corrupt'));
 }
-setTimeout(build, 1500);
+print('p21224 armed'); setTimeout(build, 50); print('p21224 timer-set');
