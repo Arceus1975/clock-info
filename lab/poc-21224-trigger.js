@@ -1,7 +1,6 @@
-// CVE-2021-21224 trigger probe. Everything built asynchronously: the device aborts a
-// launch if the page blocks too long, and the setup alone allocates ~64M doubles.
-var print = (typeof print === 'function') ? print : console.log;
-if (typeof console === 'undefined') { var console = { log: function(){} }; }
+var print = (typeof print === 'function') ? print : function (m) { };
+window.onerror = function (m) { print('p21224 ERR ' + m); return false; };
+print('p21224 loaded');
 window.onerror = function (m) { print('p21224 ERR ' + m); return false; };
 print('p21224 loaded');
 var buf = new ArrayBuffer(8);
