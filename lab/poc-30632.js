@@ -52,7 +52,7 @@ var intView = new Int32Array(view);
 var bigIntView = new BigInt64Array(view);
 b[0] = instance;
 var addrs = oobRead();
-for (var di = 0; di < 200; di++) {
+for (var di = 19300; di < 19420; di++) {
   var dv; try { dv = x[di]; } catch (e) { dv = null; }
   var bits = 0n; try { bits = ftoi(dv); } catch (e) {}
   var lo = Number(bits & 0xffffffffn) >>> 0, hi = Number(bits >> 32n) >>> 0;
