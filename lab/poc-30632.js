@@ -52,10 +52,12 @@ var intView = new Int32Array(view);
 var bigIntView = new BigInt64Array(view);
 b[0] = instance;
 var addrs = oobRead();
-for (var di = 0; di < 90; di++) {
+for (var di = 0; di < 200; di++) {
   var dv; try { dv = x[di]; } catch (e) { dv = null; }
   var bits = 0n; try { bits = ftoi(dv); } catch (e) {}
-  print('dump idx=' + di + ' bits=' + bits.toString(16));
+  var lo = Number(bits & 0xffffffffn) >>> 0, hi = Number(bits >> 32n) >>> 0;
+  var ptr = (lo >= 0x08000000 && lo <= 0x0fffffff) ? '*' : ' ';
+  print('dump idx=' + di + ptr + ' lo=' + lo.toString(16) + ' hi=' + hi.toString(16));
 }
 
 function ftoi32(f) {
