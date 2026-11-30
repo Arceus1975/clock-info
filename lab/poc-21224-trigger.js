@@ -53,11 +53,8 @@ var total = 0, built = false;
 function build() {
   print('p21224 building');
   try {
-    var array = Array(0x40000).fill(1.1);
-    var args = Array(0x100 - 1).fill(array);
-    args.push(Array(0x40000 - 4).fill(2.2));
-    giant_array = Array.prototype.concat.apply([], args);
-    print('p21224 concatenated');
+    giant_array = new Array(67108863);
+    giant_array.fill(1.1);
     giant_array.splice(giant_array.length, 0, 3.3, 3.3, 3.3);
   }
   catch (e) { print('p21224 build-threw ' + e.name); return; }
