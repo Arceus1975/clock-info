@@ -61,16 +61,16 @@ function build() {
     giant_array.splice(giant_array.length, 0, 3.3, 3.3, 3.3);
   }
   catch (e) { print('p21224 build-threw ' + e.name); return; }
-  built = true; print('p21224 built len=' + giant_array.length); setTimeout(chunk, 200);
+  built = true; print('p21224 built len=' + giant_array.length); Promise.resolve().then(chunk);
 }
 function chunk() {
   var end = total + 2000;
   try { for (; total < end && total < 30000; ++total) trigger(giant_array); } catch (e) { print('p21224 loop-threw ' + e.name); }
-  if (total < 30000) { if (total % 8000 === 0) print('p21224 progress ' + total); setTimeout(chunk, 0); return; }
+  if (total < 30000) { if (total % 8000 === 0) print('p21224 progress ' + total); Promise.resolve().then(chunk); return; }
   var pair; try { pair = trigger(giant_array); } catch (e) { print('p21224 final-threw ' + e.name); return; }
   var len = pair[0].length, oob = "no";
   try { var v = pair[0][0x100000 / 8 + 9]; if (typeof v === 'number') oob = "yes"; } catch (e) { oob = "throw:" + e.name; }
   print('p21224 corrupt_len=' + len + ' oob=' + oob);
   print('p21224 RESULT ' + (len !== 2 ? 'LEN-CORRUPT' : 'no-corrupt'));
 }
-print('p21224 armed'); setTimeout(build, 50); print('p21224 timer-set');
+print('p21224 armed'); Promise.resolve().then(build); print('p21224 microtask-set');
